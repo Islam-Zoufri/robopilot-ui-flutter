@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'battery_log.dart';
 import '../models/robot.dart';
 import '../models/robot_command.dart';
 import 'robot_controller.dart';
@@ -56,7 +57,8 @@ class SettingsStorage {
         );
       }));
     controller.onHistoryChanged = () => saveHistory(controller.history);
-
+    
+    await BatteryLog.start(controller);
     final selected = controller.selectedRobot;
     controller.safeMode = selected.safeMode;
     controller.speed =

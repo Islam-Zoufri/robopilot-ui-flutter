@@ -43,7 +43,8 @@ class _MissionPanelState extends State<MissionPanel> {
     if (!mounted || !_running) return;
     if (_current >= _steps.length) {
       _finish('Mission terminée');
-      c.stop();
+      c.stop(); // arrête le robot
+      c.resume(); // débloque la télécommande
       widget.onChanged();
       return;
     }
@@ -129,8 +130,9 @@ class _MissionPanelState extends State<MissionPanel> {
                   InputChip(
                     selected: _running && i == _current,
                     label: Text('${i + 1}. ${_steps[i].$1} ${_steps[i].$2} s'),
-                    onDeleted:
-                        _running ? null : () => setState(() => _steps.removeAt(i)),
+                    onDeleted: _running
+                        ? null
+                        : () => setState(() => _steps.removeAt(i)),
                   ),
               ],
             ),
